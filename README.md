@@ -97,7 +97,15 @@ suspectScore = timeProximity(deploy→onset; ±48h triangular kernel, peak 0–3
 Both are pure, explainable and unit-tested (including tie-breaking and
 injection-escaping behavior).
 
-## Install & run (judges — 10 minutes)
+## Install & run (judges — 5 minutes via link, 10 from source)
+
+**Easiest — installation link (site admin, Jira only).** Open the install
+link, pick your site, approve the permission screen, then open any Jira
+issue:
+
+> https://developer.atlassian.com/console/install/7df54788-36b3-4dd5-9bf4-5c3890e93775?signature=AYABeJBlaSnmpVfK6D9iVU0oGSsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB8FHFMasMTd%2B483knRmhQJQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDFIh%2BP36oaqfEqnMwwIBEIA76hACXsIunCDZLlU5i3xnKojFno%2BYaYCkWCvBavmp7UiWXfksFptC5jftHATcfB81rMZMNJ2%2F4Te%2BQJYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGG55BUUGONN%2FwFQfw0POtFAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMzHHgQBR93vhexgCdAgEQgDsueoWK6yeKSFnxk9qvzdv8EiQVozWTLpGBwZGoCFSOEKd01or%2BMl6lXMzGrkiKtVf7K41tRCyUIDpLNQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAburbCj%2B2Au9QyHENMEe4dUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxWEnNS3nkulRWNoZwCARCAO66IpcnaLWZ0hWhkQnKTKGQCAokQp%2FVs3dIihgyE%2BZ7a8yQTdVFGbfpxRWyJbi1%2BAU3TJkZXCgWasJumAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIRHAy4fbbtRZZ6F0q%2FyG%2BT%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLNOionJVEjr8awWOoE4fN%2FTTrmTJ4giCPoQ0DYFvronvrhk0In1K8yn819hb3NjV2oEIScyko%2FfKN4neVmuTXF34E%3D&product=jira
+
+### From source (backup)
 
 Prereqs: a free Atlassian developer site ([get one](https://developer.atlassian.com/cloud/))
 and Node.js 20+.
@@ -120,7 +128,7 @@ Then on your site:
 1. Open any Jira issue (a JSM incident type works best) → the **Incident Time
    Machine** panel appears in the issue view.
 2. On a fresh site the panel starts in **Demo mode** (clearly labeled): a
-   seeded corpus of 14 vivid incidents, 7 deploys/PRs and 5 postmortems for
+   seeded corpus of 14 vivid incidents, 7 deploys/PRs and 6 postmortems for
    the fictional "Northbeam Commerce" platform. Open an issue with text like
    *"Checkout payments failing with 502s after card authorization"* and the
    engine matches IN-1873 at ~90%, names the 4.22.1 payments deploy as top
@@ -138,7 +146,10 @@ Demo mode is a fallback, not the product. Once your site has ≥3 resolved
 incidents (any project; incident-type issues are preferred), the engine
 switches to **SITE HISTORY** and matches against your real issues, with
 Teamwork Graph enrichment when Bitbucket/dev-tool connectors are installed.
-The panel toggle flips modes explicitly.
+A banner action switches modes in either direction — **Use demo corpus**
+when you are on site history, **Use site history** / **Keep demo data**
+when the demo corpus is showing (while it is on, every newly created issue
+gets an automatic digest, regardless of type).
 
 ## Development
 

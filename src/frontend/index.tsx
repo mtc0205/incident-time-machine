@@ -34,6 +34,7 @@ import ForgeReconciler, {
 import { invoke } from '@forge/bridge';
 import type { IncidentDigest } from '../core/types';
 import { formatDuration } from '../core/digest';
+import { digestPostAppearance, digestPostKind, digestPostMessage, panelNotice, panelSwitchTarget, type DigestPostKind } from './panelCopy';
 
 interface PanelData {
   digest: IncidentDigest;
@@ -60,6 +61,7 @@ const App = () => {
   const [loading, setLoading] = useState(true);
   const [posting, setPosting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [postResult, setPostResult] = useState<DigestPostKind | null>(null);
   const [demoBusy, setDemoBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -69,6 +71,7 @@ const App = () => {
       const result = unwrap<PanelData>(await invoke<PanelData>('getPanelData', { issueKey }));
       setData(result);
       setMessage(null);
+      setPostResult(null);
     } catch {
       setMessage('Could not reach the Time Machine. Try refreshing.');
     } finally {
@@ -80,25 +83,25 @@ const App = () => {
     void load();
   }, [load]);
 
-  const postDigest = async () => {
+  const postDigest = async (force: boolean) => {
     if (!issueKey) return;
     setPosting(true);
     try {
       const result = unwrap<{ posted: boolean; reason: string | null }>(
-        await invoke<{ posted: boolean; reason: string | null }>('postDigest', { issueKey })
+        await invoke<{ posted: boolean; reason: string | null }>(force ? 'postDigestAgain' : 'postDigest', { issueKey })
       );
-      setMessage(result.posted ? 'Digest posted to the issue.' : `Not posted: ${result.reason ?? 'unknown reason'}.`);
+      setPostResult(digestPostKind(result.posted, result.reason ?? null));
     } catch {
-      setMessage('Posting failed — try again.');
+      setPostResult('failed');
     } finally {
       setPosting(false);
     }
   };
 
-  const toggleDemo = async () => {
+  const toggleDemo = async (enabled: boolean) => {
     setDemoBusy(true);
     try {
-      await invoke('setDemoMode', { enabled: !(data?.demoMode ?? false) });
+      await invoke('setDemoMode', { enabled });
       await load();
     } finally {
       setDemoBusy(false);
@@ -121,6 +124,7 @@ const App = () => {
   }
 
   const { digest, demoMode } = data;
+  const notice = panelNotice(digest.source === 'demo' ? 'demo' : 'live', demoMode);
 
   return (
     <Stack space="space.150">
@@ -135,17 +139,17 @@ const App = () => {
         </Tooltip>
       </Inline>
 
-      {digest.source === 'demo' && (
-        <SectionMessage title="Demo corpus in use" appearance="information">
+      <SectionMessage title={notice.title} appearance="information">
+        <Text>{notice.body}</Text>
+        {notice.demoMode && (
           <Text>
-            This site has little resolved incident history yet, so the Time Machine is showing a seeded demo corpus
-            (Northbeam Commerce). Resolve real incidents to switch to live matching — or use the toggle below.
+            While the demo corpus is on, every newly created issue (any type) gets an automatic triage digest.
           </Text>
-          <SectionMessageAction onClick={() => void toggleDemo()}>
-            {demoBusy ? 'Switching…' : demoMode ? 'Use site history' : 'Keep demo data'}
-          </SectionMessageAction>
-        </SectionMessage>
-      )}
+        )}
+        <SectionMessageAction onClick={() => void toggleDemo(panelSwitchTarget(notice))}>
+          {demoBusy ? 'Switching…' : notice.actionLabel}
+        </SectionMessageAction>
+      </SectionMessage>
 
       <Inline space="space.100">
         <Inline space="space.050">
@@ -182,10 +186,19 @@ const App = () => {
         </TabPanel>
       </Tabs>
 
-      {message && <SectionMessage appearance="success">{message}</SectionMessage>}
+      {postResult && (
+        <SectionMessage appearance={digestPostAppearance(postResult)}>
+          <Text>{digestPostMessage(postResult)}</Text>
+          {postResult === 'already-posted' && (
+            <SectionMessageAction onClick={() => void postDigest(true)}>Post again</SectionMessageAction>
+          )}
+        </SectionMessage>
+      )}
+
+      {message && <SectionMessage appearance="warning">{message}</SectionMessage>}
 
       <Inline space="space.100">
-        <LoadingButton appearance="primary" isLoading={posting} onClick={() => void postDigest()}>
+        <LoadingButton appearance="primary" isLoading={posting} onClick={() => void postDigest(false)}>
           Post triage digest
         </LoadingButton>
         <Text>Posts the digest as a comment on this issue.</Text>
