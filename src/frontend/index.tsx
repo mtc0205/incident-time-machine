@@ -220,9 +220,10 @@ const SimilarIncidentsTab = ({ digest }: { digest: IncidentDigest }) => {
         key: `${m.incident.key}-incident`,
         content: (
           <Stack space="space.050">
-            <Text>
-              <strong>{m.incident.key}</strong> — {m.incident.summary}
-            </Text>
+            <Inline space="space.100" alignBlock="center">
+              <Text weight="bold">{m.incident.key}</Text>
+              <Text>— {m.incident.summary}</Text>
+            </Inline>
             <Inline space="space.050">
               {m.explanation
                 .filter((f) => f.contribution > 0)
@@ -260,9 +261,10 @@ const LikelyCauseTab = ({ digest }: { digest: IncidentDigest }) => {
           <Inline space="space.100">
             {i === 0 && <Lozenge appearance="removed">TOP SUSPECT</Lozenge>}
             <Lozenge>{s.change.kind === 'deployment' ? 'Deploy' : 'PR'}</Lozenge>
-            <Text>
-              <strong>{`${Math.min(Math.round(s.score * 100), 100)}%`}</strong> — {s.change.title}
-            </Text>
+            <Inline space="space.100" alignBlock="center">
+              <Text weight="bold">{`${Math.min(Math.round(s.score * 100), 100)}%`}</Text>
+              <Text>— {s.change.title}</Text>
+            </Inline>
           </Inline>
           <Text>
             {`${s.change.authorName} · ${new Date(s.change.completedAt).toISOString().slice(0, 16).replace('T', ' ')}Z`}
@@ -291,9 +293,10 @@ const PeopleTab = ({ digest }: { digest: IncidentDigest }) => {
           digest.suggestedResponders.map((r) => (
             <Inline key={r.name} space="space.100">
               <Lozenge appearance="success">{`${r.resolvedCount}×`}</Lozenge>
-              <Text>
-                <strong>{r.name}</strong> — resolved {r.basedOn.join(', ')}
-              </Text>
+              <Inline space="space.100" alignBlock="center">
+                <Text weight="bold">{r.name}</Text>
+                <Text>— resolved {r.basedOn.join(', ')}</Text>
+              </Inline>
             </Inline>
           ))
         )}
