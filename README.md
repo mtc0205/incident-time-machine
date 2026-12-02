@@ -27,7 +27,7 @@ bundled **Rovo agent "Chronos"** — whose tools are also exposed through a
 ## Why this is not another "AI summary" app
 
 - **Deterministic core.** The retrieval, scoring, causality and digest logic
-  are pure TypeScript functions with **116 passing unit tests** and zero LLM
+  are pure TypeScript functions with **118 passing unit tests** and zero LLM
   calls. Every match carries a factor-by-factor explanation — responders can
   see *why* IN-1873 matched at 91%. No hallucination surface, no paid AI
   dependency. Rovo provides the conversational layer on top.
@@ -62,7 +62,7 @@ bundled **Rovo agent "Chronos"** — whose tools are also exposed through a
 ┌──────────┴──────────────────────┴────────────────────────┴──────────────┐
 │ src/backend/ports.ts — EnginePorts (adapter interface)                  │
 ├─────────────────────────────────────────────────────────────────────────┤
-│ src/core/ — PURE TypeScript, 0 forge imports, 116 unit tests            │
+│ src/core/ — PURE TypeScript, 0 forge imports, 118 unit tests            │
 │  text.ts            tokenize / TF-IDF / cosine similarity               │
 │  scoring.ts         composite similarity + explanations                 │
 │  changeCorrelator.ts causal deploy/PR ranking (time kernel × service)   │
@@ -143,7 +143,7 @@ The panel toggle flips modes explicitly.
 ## Development
 
 ```bash
-npm run check              # typecheck + eslint + 116 tests + manifest schema validation
+npm run check              # typecheck + eslint + 118 tests + manifest schema validation
 npm run validate:manifest  # ajv validation against @forge/manifest's shipped schema (offline)
 node scripts/sync-agent-prompt.mjs   # after editing src/backend/agentPrompt.ts
 forge tunnel               # live logs while you exercise the panel
@@ -168,7 +168,7 @@ app/
 ├── src/core/                 # pure logic — the product brain
 ├── src/backend/              # thin Forge adapters + entry points
 ├── src/frontend/index.tsx    # UI Kit panel
-├── tests/                    # 8 suites, 116 tests
+├── tests/                    # 9 suites, 118 tests
 ├── scripts/                  # offline manifest validation, prompt sync
 └── docs/                     # RESEARCH.md (platform ground truth), DESIGN.md
 ```
